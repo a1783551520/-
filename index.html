@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>看球要尽兴，沙发要选好 | 世界杯家具狂欢节</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --wc-green: #1e8449;
+            --wc-dark-green: #145a32;
+            --wc-gold: #f1c40f;
+            --wc-gold-light: #f9e79f;
+            --wc-dark: #1a1a2e;
+            --wc-light: #f8f9fa;
+            --wc-white: #ffffff;
+            --wc-text: #2c3e50;
+            --wc-shadow: rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--wc-light);
+            color: var(--wc-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            background: url('assets/hero-bg.jpg') center center / cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 24px 60px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(26,26,46,0.1) 0%,
+                rgba(26,26,46,0.3) 50%,
+                rgba(26,26,46,0.85) 100%
+            );
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .wc-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(241, 196, 15, 0.95);
+            color: var(--wc-dark);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(241, 196, 15, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .wc-badge::before {
+            content: '⚽';
+            font-size: 16px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero-title {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--wc-white);
+            line-height: 1.2;
+            margin-bottom: 16px;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+            letter-spacing: -1px;
+        }
+
+        .hero-title .highlight {
+            color: var(--wc-gold);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--wc-gold) 0%, #e67e22 100%);
+            color: var(--wc-dark);
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 8px 30px rgba(241, 196, 15, 0.45);
+            transition: all 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(241, 196, 15, 0.6);
+        }
+
+        .hero-cta::after {
+            content: '→';
+            font-size: 20px;
+            transition: transform 0.3s;
+        }
+
+        .hero-cta:hover::after {
+            transform: translateX(4px);
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            color: rgba(255,255,255,0.7);
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-hint::after {
+            content: '⌄';
+            font-size: 24px;
+            line-height: 0.5;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Floating footballs */
+        .football {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: inset -6px -6px 0 rgba(0,0,0,0.1), 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        .football::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 30% 30%, transparent 20%, rgba(0,0,0,0.8) 21%, rgba(0,0,0,0.8) 28%, transparent 29%),
+                radial-gradient(circle at 70% 30%, transparent 20%, rgba(0,0,0,0.8) 21%, rgba(0,0,0,0.8) 28%, transparent 29%),
+                radial-gradient(circle at 50% 70%, transparent 20%, rgba(0,0,0,0.8) 21%, rgba(0,0,0,0.8) 28%, transparent 29%),
+                radial-gradient(circle at 35% 50%, transparent 15%, rgba(0,0,0,0.8) 16%, rgba(0,0,0,0.8) 22%, transparent 23%),
+                radial-gradient(circle at 65% 50%, transparent 15%, rgba(0,0,0,0.8) 16%, rgba(0,0,0,0.8) 22%, transparent 23%);
+        }
+
+        .fb-1 { top: 15%; left: 10%; animation: floatBall 8s infinite ease-in-out; }
+        .fb-2 { top: 25%; right: 12%; width: 28px; height: 28px; animation: floatBall 10s infinite ease-in-out reverse; }
+        .fb-3 { top: 60%; left: 8%; width: 22px; height: 22px; animation: floatBall 12s infinite ease-in-out; }
+        .fb-4 { top: 45%; right: 8%; width: 32px; height: 32px; animation: floatBall 9s infinite ease-in-out reverse; }
+
+        @keyframes floatBall {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(15px, -20px) rotate(90deg); }
+            50% { transform: translate(-10px, -35px) rotate(180deg); }
+            75% { transform: translate(20px, -15px) rotate(270deg); }
+        }
+
+        /* Countdown Section */
+        .countdown-section {
+            background: linear-gradient(135deg, var(--wc-dark) 0%, var(--wc-dark-green) 100%);
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .countdown-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.3;
+        }
+
+        .countdown-title {
+            color: var(--wc-gold-light);
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .countdown-item {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 16px;
+            padding: 14px 16px;
+            min-width: 64px;
+        }
+
+        .countdown-item .number {
+            display: block;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--wc-white);
+            line-height: 1;
+        }
+
+        .countdown-item .label {
+            font-size: 11px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 6px;
+        }
+
+        .countdown-separator {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--wc-gold);
+            align-self: center;
+        }
+
+        /* Section Common */
+        .section {
+            padding: 50px 20px;
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--wc-green);
+            color: white;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--wc-dark);
+            margin-bottom: 8px;
+        }
+
+        .section-desc {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Benefits */
+        .benefits {
+            background: white;
+            border-radius: 24px;
+            padding: 24px 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            margin-bottom: 40px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 14px 8px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #f8fff9 0%, #f0f9f4 100%);
+            transition: transform 0.3s;
+        }
+
+        .benefit-item:hover {
+            transform: translateY(-4px);
+        }
+
+        .benefit-icon {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .benefit-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--wc-dark);
+            margin-bottom: 2px;
+        }
+
+        .benefit-desc {
+            font-size: 11px;
+            color: #888;
+        }
+
+        /* Products Grid */
+        .products-section {
+            background: linear-gradient(180deg, #f0f9f4 0%, var(--wc-light) 100%);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .product-card {
+            background: var(--wc-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 40px rgba(0,0,0,0.15);
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.08);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--wc-gold);
+            color: var(--wc-dark);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            z-index: 2;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .product-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-img .placeholder {
+            text-align: center;
+            color: #aab7c4;
+            padding: 20px;
+        }
+
+        .product-img .placeholder .placeholder-icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+            opacity: 0.6;
+        }
+
+        .product-img .placeholder .placeholder-text {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .product-img .placeholder .placeholder-tip {
+            font-size: 10px;
+            margin-top: 4px;
+            opacity: 0.7;
+        }
+
+        .product-info {
+            padding: 14px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--wc-dark);
+            margin-bottom: 6px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-spec {
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        .product-price-row {
+            margin-top: auto;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+
+        .product-price {
+            color: #e74c3c;
+            font-weight: 900;
+        }
+
+        .product-price .currency {
+            font-size: 12px;
+        }
+
+        .product-price .amount {
+            font-size: 22px;
+        }
+
+        .product-original {
+            font-size: 11px;
+            color: #bbb;
+            text-decoration: line-through;
+        }
+
+        .product-btn {
+            margin-top: 12px;
+            background: var(--wc-green);
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: background 0.3s;
+        }
+
+        .product-card:hover .product-btn {
+            background: var(--wc-dark-green);
+        }
+
+        /* Promotion Banner */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--wc-gold) 0%, #f39c12 100%);
+            border-radius: 24px;
+            padding: 28px 24px;
+            margin: 40px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(241, 196, 15, 0.3);
+        }
+
+        .promo-banner::before {
+            content: '⚽';
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.1;
+            top: -20px;
+            right: -20px;
+            transform: rotate(25deg);
+        }
+
+        .promo-title {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--wc-dark);
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .promo-desc {
+            font-size: 14px;
+            color: rgba(0,0,0,0.7);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .promo-code {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--wc-dark);
+            color: var(--wc-gold);
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+            border: 2px dashed var(--wc-gold);
+        }
+
+        .promo-code .copy-btn {
+            font-size: 12px;
+            color: var(--wc-white);
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Footer CTA */
+        .footer-cta {
+            background: var(--wc-dark);
+            padding: 50px 24px 120px;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-title {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--wc-white);
+            margin-bottom: 12px;
+        }
+
+        .footer-title .gold {
+            color: var(--wc-gold);
+        }
+
+        .footer-desc {
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .footer-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--wc-gold) 0%, #e67e22 100%);
+            color: var(--wc-dark);
+            padding: 18px 44px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 900;
+            text-decoration: none;
+            box-shadow: 0 8px 30px rgba(241, 196, 15, 0.4);
+            transition: transform 0.3s;
+        }
+
+        .footer-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .footer-note {
+            margin-top: 24px;
+            font-size: 11px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* Fixed Bottom Bar */
+        .fixed-bottom {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(0,0,0,0.06);
+            padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+        }
+
+        .fixed-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 14px 0;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .fixed-btn-primary {
+            background: linear-gradient(135deg, var(--wc-gold) 0%, #e67e22 100%);
+            color: var(--wc-dark);
+            box-shadow: 0 4px 15px rgba(241, 196, 15, 0.35);
+        }
+
+        .fixed-btn-secondary {
+            background: var(--wc-dark);
+            color: var(--wc-white);
+        }
+
+        .fixed-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: rgba(0,0,0,0.85);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 14px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+            z-index: 200;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .hero {
+                min-height: 80vh;
+            }
+            .section {
+                max-width: 720px;
+            }
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 18px;
+            }
+            .benefits {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ====== 页面结构容器，内容由 config.js 动态填充 ====== -->
+    <div id="app"></div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">优惠码已复制</div>
+
+    <!-- 先加载配置文件 -->
+    <script src="config.js"></script>
+    <script>
+    (function() {
+        const cfg = PAGE_CONFIG;
+
+        // ========== 构建 HTML ==========
+        let html = '';
+
+        // --- Hero ---
+        html += `
+        <section class="hero" id="hero" style="background-image: url('${cfg.hero.backgroundImage}')">
+            <div class="football fb-1"></div>
+            <div class="football fb-2"></div>
+            <div class="football fb-3"></div>
+            <div class="football fb-4"></div>
+            <div class="hero-content">
+                <div class="wc-badge">${cfg.hero.badge}</div>
+                <h1 class="hero-title">
+                    ${cfg.hero.titleLine1}<br>
+                    <span class="highlight">${cfg.hero.titleLine2}</span>
+                </h1>
+                <p class="hero-subtitle">${cfg.hero.subtitle}</p>
+                <a href="#products" class="hero-cta">${cfg.hero.buttonText}</a>
+            </div>
+            <div class="scroll-hint">向下滑动</div>
+        </section>`;
+
+        // --- Countdown ---
+        html += `
+        <section class="countdown-section">
+            <p class="countdown-title">⚽ ${cfg.countdown.title} ⚽</p>
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <span class="number" id="days">00</span>
+                    <span class="label">天</span>
+                </div>
+                <span class="countdown-separator">:</span>
+                <div class="countdown-item">
+                    <span class="number" id="hours">00</span>
+                    <span class="label">时</span>
+                </div>
+                <span class="countdown-separator">:</span>
+                <div class="countdown-item">
+                    <span class="number" id="minutes">00</span>
+                    <span class="label">分</span>
+                </div>
+                <span class="countdown-separator">:</span>
+                <div class="countdown-item">
+                    <span class="number" id="seconds">00</span>
+                    <span class="label">秒</span>
+                </div>
+            </div>
+        </section>`;
+
+        // --- Benefits ---
+        let benefitsHTML = cfg.benefits.map(b => `
+            <div class="benefit-item">
+                <div class="benefit-icon">${b.icon}</div>
+                <div class="benefit-title">${b.title}</div>
+                <div class="benefit-desc">${b.desc}</div>
+            </div>
+        `).join('');
+
+        html += `
+        <section class="section">
+            <div class="section-header">
+                <span class="section-tag">品质保障</span>
+                <h2 class="section-title">为什么选择我们</h2>
+                <p class="section-desc">专注舒适家居，让每一次观赛都成为享受</p>
+            </div>
+            <div class="benefits">${benefitsHTML}</div>
+        </section>`;
+
+        // --- Products ---
+        let productsHTML = cfg.products.map((p, i) => {
+            let imgContent = '';
+            if (p.image && p.image.trim() !== '') {
+                imgContent = `<img src="${p.image}" alt="${p.name}">`;
+            } else {
+                imgContent = `
+                    <div class="placeholder">
+                        <div class="placeholder-icon">🛋️</div>
+                        <div class="placeholder-text">产品图片 ${i + 1}</div>
+                        <div class="placeholder-tip">建议 1:1 尺寸</div>
+                    </div>`;
+            }
+
+            let tagHTML = (p.tag && p.tag.trim() !== '') ? `<span class="product-tag">${p.tag}</span>` : '';
+            let originalHTML = (p.originalPrice && p.originalPrice.trim() !== '') ? `<div class="product-original">¥${p.originalPrice}</div>` : '';
+
+            return `
+            <a href="${p.link}" class="product-card" target="_blank">
+                ${tagHTML}
+                <div class="product-img">${imgContent}</div>
+                <div class="product-info">
+                    <h3 class="product-name">${p.name}</h3>
+                    <p class="product-spec">${p.spec}</p>
+                    <div class="product-price-row">
+                        <div class="product-price"><span class="currency">¥</span><span class="amount">${p.price}</span></div>
+                        ${originalHTML}
+                    </div>
+                    <div class="product-btn">立即抢购</div>
+                </div>
+            </a>`;
+        }).join('');
+
+        // --- Promo ---
+        let promoHTML = `
+        <div class="promo-banner">
+            <h3 class="promo-title">${cfg.promo.title}</h3>
+            <p class="promo-desc">${cfg.promo.desc}</p>
+            <div class="promo-code">
+                <span>${cfg.promo.code}</span>
+                <span class="copy-btn" onclick="copyCode(event)">复制</span>
+            </div>
+        </div>`;
+
+        html += `
+        <section class="section products-section" id="products">
+            <div class="section-header">
+                <span class="section-tag">爆款推荐</span>
+                <h2 class="section-title">8 款观赛神装</h2>
+                <p class="section-desc">点击卡片即可跳转至详情页</p>
+            </div>
+            <div class="products-grid">${productsHTML}</div>
+            ${promoHTML}
+        </section>`;
+
+        // --- Footer ---
+        html += `
+        <section class="footer-cta">
+            <h2 class="footer-title">${cfg.footer.titleLine1}<span class="gold">${cfg.footer.titleLine2}</span></h2>
+            <p class="footer-desc">${cfg.footer.desc}</p>
+            <a href="#products" class="footer-btn">${cfg.footer.buttonText}</a>
+            <p class="footer-note">${cfg.footer.note}</p>
+        </section>`;
+
+        // --- Fixed Bottom Bar ---
+        html += `
+        <div class="fixed-bottom">
+            <a href="tel:${cfg.bottomBar.phone}" class="fixed-btn fixed-btn-secondary">${cfg.bottomBar.leftButtonText}</a>
+            <a href="#products" class="fixed-btn fixed-btn-primary">${cfg.bottomBar.rightButtonText}</a>
+        </div>`;
+
+        // 写入页面
+        document.getElementById('app').innerHTML = html;
+
+        // ========== 交互逻辑 ==========
+
+        // 倒计时
+        const targetDate = new Date(cfg.countdown.targetTime).getTime();
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            if (distance < 0) {
+                ['days','hours','minutes','seconds'].forEach(id => {
+                    document.getElementById(id).innerText = '00';
+                });
+                return;
+            }
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            document.getElementById('days').innerText = String(days).padStart(2, '0');
+            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 复制优惠码
+        window.copyCode = function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            navigator.clipboard.writeText(cfg.promo.code).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2000);
+            }).catch(() => {
+                const toast = document.getElementById('toast');
+                toast.innerText = '复制失败，请手动复制';
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    toast.innerText = '优惠码已复制';
+                }, 2000);
+            });
+        };
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    })();
+    </script>
+</body>
+</html>
